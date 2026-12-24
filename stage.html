@@ -5,90 +5,95 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>舞台｜感恩活動</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/stage.jpg">
 <style>
-:root{--bg0:#0b1430;--bg1:#1b2a4e;--gold:#e3bd6a;--gold2:#f6e2ad;--ink:#fff;--dim:#9fb0d6}
+/* 樣式依「昌峰忘年會 2027 視覺設計提案」：底圖已含書法「謝謝有你」、紙風船、小羊 */
+:root{--bg:#0B1535;--gold:#F4C95D;--ink:#FFF6E0;--dim:#C8D2EC;--coral:#F2A28C;
+  --shade:0 .04em .3em rgba(5,10,30,.9);--serif:"Noto Serif TC","Songti TC","PMingLiU",serif}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;overflow:hidden}
-body{background:radial-gradient(120% 90% at 50% 40%,var(--bg1) 0%,var(--bg0) 70%);color:var(--ink);
-  font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+body{background:var(--bg) url(img/stage.jpg) center/cover no-repeat;color:var(--ink);font-family:var(--serif);
   display:flex;flex-direction:column;user-select:none}
 body.idle{cursor:none}
 
-header{flex:none;display:flex;align-items:center;justify-content:space-between;gap:3vw;padding:2.6vh 3.2vw 1vh}
-.eyebrow{margin:0 0 .6vh;font-size:1.9vh;font-weight:700;letter-spacing:.14em;color:var(--gold)}
-h1{margin:0;font-size:6.4vh;line-height:1.15;font-weight:800;letter-spacing:.04em}
-.sub{margin:.8vh 0 0;font-size:2.5vh;color:var(--dim)}
-.count{text-align:right;line-height:1}
-.count b{font-size:8vh;font-weight:800;font-variant-numeric:tabular-nums;color:var(--gold2);display:inline-block}
+header{flex:none;height:14vh;padding-top:4.4vh;text-align:center;text-shadow:0 2px 14px rgba(5,10,30,.9)}
+.count{margin:0;font-size:3.6vh;line-height:1.3;font-weight:700;letter-spacing:.08em;color:var(--dim)}
+.count b{display:inline-block;font-size:1.45em;font-weight:900;line-height:1;color:var(--gold);font-variant-numeric:tabular-nums;padding:0 .1em}
 .count b.bump{animation:bump .5s ease-out}
-@keyframes bump{30%{transform:scale(1.25)}}
-.count span{font-size:3vh;color:var(--dim);font-variant-numeric:tabular-nums}
-.count p{margin:.8vh 0 0;font-size:2vh;color:var(--dim);letter-spacing:.08em}
+@keyframes bump{30%{transform:scale(1.3)}}
+#title{display:none;color:var(--ink);font-size:4.4vh;font-weight:900;letter-spacing:.12em}
+body.reveal #title{display:block}
+body.reveal #count{display:none}
+.sub{margin:.4vh 0 0;font-size:2.3vh;font-weight:700;color:var(--dim);letter-spacing:.06em}
 
-#field{flex:1;position:relative;min-height:0;overflow:hidden}
-.n{position:absolute;left:0;top:0;white-space:nowrap;font-weight:800;line-height:1.2;letter-spacing:.03em;text-align:center;
-  will-change:transform;transition:color 1.2s,opacity 1.2s,text-shadow 1.2s;opacity:.92}
+#field{flex:1;position:relative;min-height:0;margin:0 2vw;overflow:hidden}
+.n{position:absolute;left:0;top:0;white-space:nowrap;font-weight:900;line-height:1.2;letter-spacing:.03em;text-align:center;
+  will-change:transform;transition:color 1.2s,opacity 1.2s,text-shadow 1.2s;opacity:.95;text-shadow:var(--shade)}
 .n b{font-weight:inherit;display:block;transition:filter 1.4s}
 .n i{display:none;font-style:normal;font-size:.24em;font-weight:700;letter-spacing:.1em;margin-top:.1em;transition:filter 1.4s}
-.n.fresh{color:var(--gold2)!important;text-shadow:0 0 .35em rgba(246,226,173,.9)}
-body.reveal .n{color:#d3dcf3!important;opacity:.82}
-body.reveal .n.top{color:var(--gold2)!important;opacity:1;text-shadow:0 0 .3em rgba(227,189,106,.55);z-index:2}
-body.reveal .n.top i{display:block;color:var(--gold)}
+.n.fresh{color:var(--gold)!important;text-shadow:0 0 .35em rgba(244,201,93,.95),var(--shade)}
+body.reveal .n{color:var(--dim)!important;opacity:.8}
+body.reveal .n.top{color:var(--gold)!important;opacity:1;text-shadow:0 0 .3em rgba(244,201,93,.5),var(--shade);z-index:2}
+body.reveal .n.top i{display:block;color:var(--ink)}
 /* 還沒公布的前三名：名字和票數都糊掉 */
 body.reveal .n.hid b{filter:blur(.3em)}
 body.reveal .n.hid i{filter:blur(.5em)}
 body.reveal .n.hid{animation:breathe 2.4s ease-in-out infinite}
 @keyframes breathe{50%{opacity:.6}}
-.empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:4vh;color:var(--dim);letter-spacing:.1em;opacity:.7}
+.empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:4vh;font-weight:700;color:var(--dim);
+  letter-spacing:.1em;text-shadow:var(--shade)}
 
-#podium{flex:none;display:none;justify-content:center;gap:1.6vw;padding:0 3vw 3vh}
-body.reveal #podium{display:flex}
-.pod{min-width:20vw;max-width:30vw;border-radius:2vh;padding:1.8vh 2vw;text-align:center;background:rgba(255,255,255,.07);
-  border:1px solid rgba(227,189,106,.35);transition:background .8s,border-color .8s}
+/* 下方留給底圖的街景與小羊；公布時名次卡排在小羊左邊 */
+#podium{flex:none;height:25vh;display:flex;align-items:flex-end;justify-content:center;gap:1.4vw;padding:0 30vw 3vh 4vw}
+.pod{display:none;flex:none;min-width:15vw;border-radius:2vh;padding:1.6vh 1.6vw;text-align:center;background:rgba(11,21,53,.86);
+  border:1px solid rgba(244,201,93,.45);transition:background .8s,border-color .8s}
+body.reveal .pod{display:block}
 .pod small{display:block;font-size:2.1vh;font-weight:700;letter-spacing:.18em;color:var(--gold)}
-.pod strong{display:block;font-size:5.2vh;line-height:1.25;font-weight:800;margin:.4vh 0;text-wrap:balance}
-.pod em{font-style:normal;font-size:2.3vh;color:var(--dim)}
+.pod strong{display:block;font-size:5vh;line-height:1.25;font-weight:900;margin:.4vh 0;white-space:nowrap}
+.pod em{font-style:normal;font-size:2.3vh;font-weight:700;color:var(--dim)}
 .pod.wait strong{color:var(--dim);opacity:.55;letter-spacing:.2em}
 .pod.wait em{visibility:hidden}
 .pod.in{animation:flip .9s ease-out}
 @keyframes flip{0%{transform:rotateX(90deg)}60%{transform:rotateX(-12deg)}100%{transform:none}}
-.pod.r1:not(.wait){background:rgba(227,189,106,.16);border-color:var(--gold)}
-.pod.r1:not(.wait) strong{color:var(--gold2)}
+.pod.r1:not(.wait){background:linear-gradient(rgba(244,201,93,.2),rgba(244,201,93,.2)),rgba(11,21,53,.9);border-color:var(--gold)}
+.pod.r1:not(.wait) strong{color:var(--gold)}
 
-/* 揭曉特寫 */
-#spot{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;text-align:center;
-  background:radial-gradient(55% 45% at 50% 50%,rgba(227,189,106,.2),rgba(227,189,106,0) 70%),rgba(6,10,26,.95)}
-#spot.on{display:flex;animation:fade .5s ease-out}
+/* 揭曉特寫：底圖換成書法「感恩時刻」，名字出現在書法下方的空位 */
+#spot{position:fixed;inset:0;z-index:20;display:none;text-align:center;
+  background:linear-gradient(rgba(6,10,26,.2),rgba(6,10,26,.2)),var(--bg) url(img/reveal.jpg) center/cover no-repeat}
+#spot::before{content:"";position:absolute;left:47%;top:60%;width:70vw;height:64vh;translate:-50% -50%;
+  background:radial-gradient(closest-side,rgba(6,10,26,.93) 45%,rgba(6,10,26,0))}
+#spot.on{display:block;animation:fade .5s ease-out}
 #spot.off{animation:fade .6s ease-in reverse forwards}
 @keyframes fade{from{opacity:0}}
 #spot canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.sp{position:relative}
-.sp small{display:block;font-size:6vh;font-weight:800;letter-spacing:.3em;color:var(--gold);margin-bottom:1vh;text-indent:.3em}
-.sp strong{display:block;font-weight:800;line-height:1.15;letter-spacing:.06em;color:var(--gold2);text-shadow:0 0 .25em rgba(227,189,106,.6)}
-.sp strong.drum{color:#fff;filter:blur(.12em);animation:drum .11s linear infinite,swell 2.6s ease-in forwards}
+.sp{position:absolute;left:47%;top:59%;width:60vw;transform:translate(-50%,-50%)}
+.sp small{display:block;font-size:4.6vh;font-weight:900;letter-spacing:.3em;color:var(--gold);margin-bottom:.6vh;text-indent:.3em}
+.sp strong{display:block;font-weight:900;line-height:1.15;letter-spacing:.06em;color:var(--gold);text-shadow:0 0 .25em rgba(244,201,93,.55)}
+.sp strong.drum{color:var(--ink);filter:blur(.12em);animation:drum .11s linear infinite,swell 2.6s ease-in forwards}
 @keyframes drum{0%{translate:-.02em .01em}25%{translate:.02em -.015em}50%{translate:-.015em -.01em}75%{translate:.02em .02em}100%{translate:0 0}}
 @keyframes swell{from{scale:.7;opacity:.5}to{scale:1.05;opacity:1}}
 .sp strong.pop{animation:pop 1.1s cubic-bezier(.2,1.4,.4,1) both}
 @keyframes pop{0%{scale:.3;filter:blur(.5em);opacity:0}55%{scale:1.12;filter:blur(0);opacity:1}100%{scale:1}}
-.sp em{display:block;font-style:normal;font-size:7vh;font-weight:800;margin-top:1.5vh;color:#fff;font-variant-numeric:tabular-nums;opacity:0;transition:opacity .5s}
+.sp em{display:block;font-style:normal;font-size:6vh;font-weight:900;margin-top:1vh;color:var(--ink);font-variant-numeric:tabular-nums;opacity:0;transition:opacity .5s}
 .sp em.on{opacity:1}
-.ring{position:absolute;left:50%;top:50%;width:30vh;height:30vh;margin:-15vh 0 0 -15vh;border-radius:50%;border:.5vh solid rgba(227,189,106,.5);
+.ring{position:absolute;left:47%;top:59%;width:26vh;height:26vh;margin:-13vh 0 0 -13vh;border-radius:50%;border:.5vh solid rgba(244,201,93,.5);
   animation:ring 1.3s ease-out infinite;pointer-events:none}
-.ring:nth-child(2){animation-delay:.43s}.ring:nth-child(3){animation-delay:.86s}
-@keyframes ring{from{scale:.3;opacity:1}to{scale:2.6;opacity:0}}
+.ring:nth-child(3){animation-delay:.43s}.ring:nth-child(4){animation-delay:.86s}
+@keyframes ring{from{scale:.3;opacity:1}to{scale:2.4;opacity:0}}
 
-#net{position:fixed;right:1vw;bottom:1vh;font-size:1.6vh;color:#ffb4a6;display:none}
+#net{position:fixed;right:1vw;bottom:1vh;font:1.6vh sans-serif;color:#ffb4a6;display:none}
 #net.on{display:block}
 </style>
 </head>
 <body>
 <header>
-  <div>
-    <p class="eyebrow">2027 昌峰忘年會｜感恩活動</p>
-    <h1 id="title">謝謝有你</h1>
-    <p class="sub" id="sub">&nbsp;</p>
-  </div>
-  <div class="count"><b id="done">0</b><span id="total"></span><p>人已送出感謝</p></div>
+  <p class="count" id="count">已有 <b id="done">0</b> 人送出感謝</p>
+  <p class="count" id="title"></p>
+  <p class="sub" id="sub">&nbsp;</p>
 </header>
 <div id="field"><div class="empty" id="empty">第一個名字，等你送出</div></div>
 <div id="podium"></div>
@@ -101,7 +106,11 @@ body.reveal #podium{display:flex}
 (function () {
   const field = document.getElementById('field');
   const $ = (id) => document.getElementById(id);
-  const PAL = ['#ffffff', '#f1d9a0', '#bcd0ff', '#e8ecf7', '#d9b565', '#ffffff'];
+  const PAL = ['#FFF6E0', '#F4C95D', '#FFF6E0', '#F2A28C', '#F4C95D', '#FFF6E0'];
+  // 底圖上要讓開的地方（佔整個畫面的比例）：左上書法「謝謝有你」、右下小羊
+  const KEEP_OUT = [[0, 0, 0.29, 0.21], [0.71, 0.66, 0.92, 1]];
+  let obs = [];
+  new Image().src = 'img/reveal.jpg';   // 揭曉特寫的底圖先抓好
   const nodes = new Map();
   const rand = Math.random;
   let W = 0, H = 0, F = 60;
@@ -120,6 +129,7 @@ body.reveal #podium{display:flex}
   function relayout() {
     const r = field.getBoundingClientRect();
     W = r.width; H = r.height;
+    obs = KEEP_OUT.map((k) => ({ x0: k[0] * innerWidth - r.left, y0: k[1] * innerHeight - r.top, x1: k[2] * innerWidth - r.left, y1: k[3] * innerHeight - r.top }));
     let sum = 0;
     nodes.forEach((n) => { sum += n.chars * (mode === 'reveal' ? n.ts * n.ts * (n.top ? 1.35 : 1) : 0.4); });
     sum = Math.max(sum, 6);
@@ -176,10 +186,12 @@ body.reveal #podium{display:flex}
     $('podium').innerHTML = steps.slice().sort((a, b) => a - b).map((r) => {
       const who = counts.filter((c) => c.rank === r);
       if (!open.includes(r)) return '<div class="pod wait r' + r + '"><small>第 ' + r + ' 名</small><strong>？？？</strong><em>0 票</em></div>';
-      return '<div class="pod r' + r + (r === justIn ? ' in' : '') + '"><small>第 ' + r + ' 名</small><strong>' + who.map((c) => esc(c.name)).join('、') +
+      const text = who.map((c) => c.name).join('、');   // 並列時名字排一行，太長就縮字
+      return '<div class="pod r' + r + (r === justIn ? ' in' : '') + '"><small>第 ' + r + ' 名</small><strong style="font-size:min(5vh,' +
+        (30 / Array.from(text).length).toFixed(2) + 'vw)">' + esc(text) +
         '</strong><em>' + who[0].count + ' 票' + (who.length > 1 ? '・並列' : '') + '</em></div>';
     }).join('');
-    $('title').textContent = shown >= steps.length && steps.length ? '謝謝你們' : '最多人想感謝的是';
+    $('title').textContent = shown >= steps.length && steps.length ? '謝謝你們，讓昌峰更好' : '最多人想感謝的是';
     relayout();
   }
 
@@ -187,11 +199,11 @@ body.reveal #podium{display:flex}
   function confetti(canvas, amount) {
     const ctx = canvas.getContext('2d');
     const w = canvas.width = innerWidth, h = canvas.height = innerHeight;
-    const cols = ['#f6e2ad', '#e3bd6a', '#ffffff', '#bcd0ff', '#d9b565'];
+    const cols = ['#F4C95D', '#FFF6E0', '#F2A28C', '#C8402F', '#F4C95D'];
     const ps = [];
     for (let i = 0; i < amount; i++) {
       const a = rand() * Math.PI * 2, v = (0.25 + rand() * 0.75) * h * 0.9;
-      ps.push({ x: w / 2, y: h * 0.48, vx: Math.cos(a) * v, vy: Math.sin(a) * v - h * 0.35, r: rand() * 6.28, vr: (rand() - 0.5) * 12,
+      ps.push({ x: w * 0.47, y: h * 0.57, vx: Math.cos(a) * v, vy: Math.sin(a) * v - h * 0.35, r: rand() * 6.28, vr: (rand() - 0.5) * 12,
         w: 8 + rand() * 12, hgt: 5 + rand() * 8, c: cols[i % cols.length], life: 2.6 + rand() * 1.6 });
     }
     let last = performance.now(), t = 0;
@@ -222,7 +234,7 @@ body.reveal #podium{display:flex}
     spot.innerHTML = '<canvas></canvas><div class="ring"></div><div class="ring"></div><div class="ring"></div>' +
       '<div class="sp"><small>第 ' + rank + ' 名' + (who.length > 1 ? '・並列' : '') + '</small><strong class="drum">？？？</strong><em>0 票</em></div>';
     const strong = spot.querySelector('strong'), em = spot.querySelector('em');
-    strong.style.fontSize = 'min(' + (rank === 1 ? 30 : 26) + 'vh,' + (78 / chars).toFixed(1) + 'vw)';
+    strong.style.fontSize = 'min(' + (rank === 1 ? 20 : 18) + 'vh,' + (46 / chars).toFixed(1) + 'vw)';
     setTimeout(() => {                     // 名字炸出來
       spot.querySelectorAll('.ring').forEach((r) => r.remove());
       strong.textContent = names;
@@ -291,6 +303,13 @@ body.reveal #podium{display:flex}
       if (n.x > W - hw) { n.vx -= (n.x - (W - hw)) * 6 * dt; n.a = Math.PI; }
       if (n.y < hh) { n.vy += (hh - n.y) * 6 * dt; n.a = Math.PI / 2; }
       if (n.y > H - hh) { n.vy -= (n.y - (H - hh)) * 6 * dt; n.a = -Math.PI / 2; }
+      for (const o of obs) {               // 讓開底圖上的書法和小羊
+        const cx = (o.x0 + o.x1) / 2, cy = (o.y0 + o.y1) / 2;
+        const ox = hw + (o.x1 - o.x0) / 2 - Math.abs(n.x - cx), oy = hh + (o.y1 - o.y0) / 2 - Math.abs(n.y - cy);
+        if (ox <= 0 || oy <= 0) continue;
+        if (ox < oy) { const d = n.x >= cx ? 1 : -1; n.vx += d * ox * 8 * dt; n.x += d * ox * 3 * dt; n.a = d > 0 ? 0 : Math.PI; }
+        else { const d = n.y >= cy ? 1 : -1; n.vy += d * oy * 8 * dt; n.y += d * oy * 3 * dt; n.a = d > 0 ? Math.PI / 2 : -Math.PI / 2; }
+      }
       const v = Math.hypot(n.vx, n.vy);
       if (v > 140) { n.vx *= 140 / v; n.vy *= 140 / v; }
       n.x += n.vx * dt; n.y += n.vy * dt;
@@ -303,10 +322,9 @@ body.reveal #podium{display:flex}
   }
 
   /* ---------- 抓資料 ---------- */
-  const TEXT = {
-    open: ['謝謝有你', '掃桌上的 QR code，選 3 位你最想感謝的同仁'],
-    closed: ['謝謝有你', '填寫已截止，前三名在「感恩時刻」公布'],
-    reveal: ['最多人想感謝的是', '謝謝你們，讓昌峰更好'],
+  const SUB = {
+    open: '掃桌上的 QR code，選 3 位你最想感謝的同仁',
+    closed: '填寫已截止，前三名在「感恩時刻」公布',
   };
 
   function apply(d) {
@@ -321,8 +339,7 @@ body.reveal #podium{display:flex}
       doneEl.textContent = d.done;
       if (!first) { doneEl.classList.remove('bump'); void doneEl.offsetWidth; doneEl.classList.add('bump'); }
     }
-    $('total').textContent = '／' + d.total;
-    $('sub').textContent = TEXT[phase][1];
+    $('sub').textContent = phase === 'reveal' ? '共 ' + d.done + ' 人送出感謝' : SUB[phase];
 
     if (phase === 'reveal' && d.counts) {
       const sameData = JSON.stringify(d.counts) === JSON.stringify(counts);
@@ -338,7 +355,6 @@ body.reveal #podium{display:flex}
       }
     } else {
       counts = []; steps = []; shown = 0;
-      $('title').textContent = TEXT[phase][0];
       if (mode !== 'open') applyOpen();
       else if (changed) relayout();
     }
