@@ -26,6 +26,9 @@ h2{margin:0 0 10px;font-size:15px;color:var(--ink2)}
 .seg button{height:54px;border:1.5px solid var(--line);border-radius:var(--r);background:var(--card);font-weight:700;cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
 .note{margin:10px 0 0;font-size:14px;color:var(--ink2)}
+.steps{display:grid;gap:8px}
+.steps button{height:58px;border:0;border-radius:var(--r);background:var(--gold);color:#fff;font-size:18px;font-weight:700;cursor:pointer}
+.steps button.done{background:var(--ok-soft);color:var(--ok);opacity:1}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .tools input{flex:1 1 180px;height:46px;border:1.5px solid var(--line);border-radius:var(--r);padding:0 14px;background:var(--card);outline:none}
 .tools input:focus{border-color:var(--navy)}
@@ -84,7 +87,7 @@ tr.top td{background:var(--gold-soft);font-weight:700}
   const PHASE_NOTE = {
     open: '同仁現在可以填寫。舞台是隨機浮動的名字，看不出票數。',
     closed: '已停止收件。舞台仍然看不出票數。',
-    reveal: '舞台正依票數顯示大小，並列出前三名。',
+    reveal: '舞台依票數顯示所有名字的大小，前三名的名字和票數先模糊。用下面的「公布順序」一個一個揭曉。',
   };
 
   const m = location.hash.match(/key=([^&]+)/);
@@ -111,6 +114,7 @@ tr.top td{background:var(--gold-soft);font-weight:700}
       if (r.ok) { S.data = r; S.loginErr = ''; }
       else if (r.error === 'forbidden') { S.data = null; S.loginErr = S.key ? '密碼不對，請看試算表「設定」分頁的管理密碼。' : ''; S.key = ''; }
       else if (r.error === 'not_found') { toast('這筆已經不在了，畫面已更新'); S.busy = false; return call({ a: 'admin' }); }
+      else if (r.error === 'not_reveal' || r.error === 'bad_request') { toast('狀態已經變了，畫面已更新'); S.busy = false; return call({ a: 'admin' }); }
       else toast(r.error === 'busy' ? '系統忙線，請再按一次' : '沒有成功，請再試一次');
     } catch (e) {
       toast('網路不穩，請再試一次');
@@ -149,6 +153,21 @@ tr.top td{background:var(--gold-soft);font-weight:700}
     }).join('') + '</ul>';
   }
 
+  // 公布階段才出現：照 3 → 2 → 1（有並列時可能少一步）一個一個按
+  function stepsHtml() {
+    const d = S.data;
+    if (d.phase !== 'reveal') return '';
+    if (!d.steps.length) return '<div class="card"><h2>公布順序</h2><p class="note">還沒有人填寫，沒有名次可以公布。</p></div>';
+    const btns = d.steps.map((r, i) => {
+      const tie = d.tally.filter((t) => t.rank === r).length;
+      if (i < d.step) return '<button class="done" disabled>✓ 第 ' + r + ' 名已公布</button>';
+      return '<button data-step="' + (i + 1) + '" data-rank="' + r + '"' + (i === d.step ? '' : ' disabled') + '>公布第 ' + r + ' 名' + (tie > 1 ? '（並列 ' + tie + ' 位）' : '') + '</button>';
+    }).join('');
+    return '<div class="card"><h2>公布順序</h2><div class="steps">' + btns + '</div>' +
+      '<p class="note">每按一次，舞台會播一段揭曉動畫（約 9 秒，第 1 名約 11 秒），播完再按下一個。' +
+      (d.step ? ' <button class="link" data-step="0">全部蓋回去重來</button>' : '') + '</p></div>';
+  }
+
   function render() {
     if (!S.data) {
       $app.innerHTML = '<div class="login"><p class="eyebrow">感恩活動｜後台</p><h1>輸入管理密碼</h1>' +
@@ -170,7 +189,7 @@ tr.top td{background:var(--gold-soft);font-weight:700}
         '<div class="stat"><b>' + got + '</b><span>已領紅包</span></div></div></div>' +
       '<div class="card"><h2>階段</h2><div class="seg">' +
         Object.keys(PHASE).map((k) => '<button data-phase="' + k + '" aria-pressed="' + (d.phase === k) + '">' + PHASE[k] + '</button>').join('') +
-        '</div><p class="note">' + PHASE_NOTE[d.phase] + '</p></div>' +
+        '</div><p class="note">' + PHASE_NOTE[d.phase] + '</p></div>' + stepsHtml() +
       '<div class="card"><h2>報到核對</h2><div class="tools"><input id="q" type="search" placeholder="搜尋姓名" value="' + esc(S.q) + '" aria-label="搜尋姓名">' +
         chip('all', '全部') + chip('wait', '待領') + chip('todo', '未填') + chip('got', '已領') + '</div><div id="list">' + listHtml() + '</div></div>' +
       '<div class="card"><details id="tally"' + (S.open ? ' open' : '') + '><summary>票數統計（公布前請勿外流）</summary>' +
@@ -205,8 +224,15 @@ tr.top td{background:var(--gold-soft);font-weight:700}
     if (t.dataset.phase) {
       const k = t.dataset.phase;
       if (k === S.data.phase) return;
-      const text = { open: '同仁可以再填寫，舞台回到隨機浮動。', closed: '同仁不能再填，舞台仍看不出票數。', reveal: '舞台會倒數 3 秒，然後依票數顯示大小並列出前三名。現場所有人都會看到。' }[k];
+      const text = { open: '同仁可以再填寫，舞台回到隨機浮動。', closed: '同仁不能再填，舞台仍看不出票數。', reveal: '舞台會依票數顯示所有名字的大小，前三名的名字和票數先模糊。之後再照「公布順序」一個一個揭曉。' }[k];
       S.ask = { title: '切換到「' + PHASE[k] + '」？', text, yes: PHASE[k], body: { a: 'phase', phase: k } };
+      return renderModal();
+    }
+    if (t.dataset.step) {
+      const n = Number(t.dataset.step);
+      S.ask = n === 0
+        ? { title: '全部蓋回去重來？', text: '舞台上前三名會重新變模糊，可以再從頭公布一次。', yes: '蓋回去', body: { a: 'step', step: 0 } }
+        : { title: '公布第 ' + t.dataset.rank + ' 名？', text: '舞台會馬上播揭曉動畫，現場所有人都會看到。', yes: '公布', body: { a: 'step', step: n } };
       return renderModal();
     }
     if (t.id === 'no') { S.ask = null; return renderModal(); }

@@ -18,45 +18,65 @@ header{flex:none;display:flex;align-items:center;justify-content:space-between;g
 .eyebrow{margin:0 0 .6vh;font-size:1.9vh;font-weight:700;letter-spacing:.14em;color:var(--gold)}
 h1{margin:0;font-size:6.4vh;line-height:1.15;font-weight:800;letter-spacing:.04em}
 .sub{margin:.8vh 0 0;font-size:2.5vh;color:var(--dim)}
-.right{display:flex;align-items:center;gap:2.2vw}
 .count{text-align:right;line-height:1}
 .count b{font-size:8vh;font-weight:800;font-variant-numeric:tabular-nums;color:var(--gold2);display:inline-block}
 .count b.bump{animation:bump .5s ease-out}
 @keyframes bump{30%{transform:scale(1.25)}}
 .count span{font-size:3vh;color:var(--dim);font-variant-numeric:tabular-nums}
 .count p{margin:.8vh 0 0;font-size:2vh;color:var(--dim);letter-spacing:.08em}
-.qr{display:flex;align-items:center;gap:1vw;background:#fff;color:#17233f;border-radius:1.6vh;padding:1vh 1.2vw 1vh 1vh}
-.qr img{width:13vh;height:13vh;display:block}
-.qr p{margin:0;font-size:2.1vh;font-weight:800;line-height:1.35}
-.qr[hidden]{display:none}
 
 #field{flex:1;position:relative;min-height:0;overflow:hidden}
 .n{position:absolute;left:0;top:0;white-space:nowrap;font-weight:800;line-height:1.2;letter-spacing:.03em;text-align:center;
   will-change:transform;transition:color 1.2s,opacity 1.2s,text-shadow 1.2s;opacity:.92}
-.n b{font-weight:inherit;display:block}
-.n i{display:none;font-style:normal;font-size:.24em;font-weight:700;letter-spacing:.1em;margin-top:.1em}
+.n b{font-weight:inherit;display:block;transition:filter 1.4s}
+.n i{display:none;font-style:normal;font-size:.24em;font-weight:700;letter-spacing:.1em;margin-top:.1em;transition:filter 1.4s}
 .n.fresh{color:var(--gold2)!important;text-shadow:0 0 .35em rgba(246,226,173,.9)}
-body.reveal .n{color:#c9d5f2!important;opacity:.5}
+body.reveal .n{color:#d3dcf3!important;opacity:.82}
 body.reveal .n.top{color:var(--gold2)!important;opacity:1;text-shadow:0 0 .3em rgba(227,189,106,.55);z-index:2}
 body.reveal .n.top i{display:block;color:var(--gold)}
+/* 還沒公布的前三名：名字和票數都糊掉 */
+body.reveal .n.hid b{filter:blur(.3em)}
+body.reveal .n.hid i{filter:blur(.5em)}
+body.reveal .n.hid{animation:breathe 2.4s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.6}}
 .empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:4vh;color:var(--dim);letter-spacing:.1em;opacity:.7}
 
 #podium{flex:none;display:none;justify-content:center;gap:1.6vw;padding:0 3vw 3vh}
-body.reveal #podium.show{display:flex}
+body.reveal #podium{display:flex}
 .pod{min-width:20vw;max-width:30vw;border-radius:2vh;padding:1.8vh 2vw;text-align:center;background:rgba(255,255,255,.07);
-  border:1px solid rgba(227,189,106,.35);animation:rise .7s ease-out both}
-.pod:nth-child(2){animation-delay:.25s}.pod:nth-child(3){animation-delay:.5s}
-@keyframes rise{from{transform:translateY(4vh);opacity:0}}
+  border:1px solid rgba(227,189,106,.35);transition:background .8s,border-color .8s}
 .pod small{display:block;font-size:2.1vh;font-weight:700;letter-spacing:.18em;color:var(--gold)}
 .pod strong{display:block;font-size:5.2vh;line-height:1.25;font-weight:800;margin:.4vh 0;text-wrap:balance}
 .pod em{font-style:normal;font-size:2.3vh;color:var(--dim)}
-.pod.r1{background:rgba(227,189,106,.16);border-color:var(--gold)}
-.pod.r1 strong{color:var(--gold2)}
+.pod.wait strong{color:var(--dim);opacity:.55;letter-spacing:.2em}
+.pod.wait em{visibility:hidden}
+.pod.in{animation:flip .9s ease-out}
+@keyframes flip{0%{transform:rotateX(90deg)}60%{transform:rotateX(-12deg)}100%{transform:none}}
+.pod.r1:not(.wait){background:rgba(227,189,106,.16);border-color:var(--gold)}
+.pod.r1:not(.wait) strong{color:var(--gold2)}
 
-#cd{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(8,14,34,.82);z-index:20}
-#cd.on{display:flex}
-#cd b{font-size:46vh;font-weight:800;color:var(--gold2);animation:pop 1s ease-out both}
-@keyframes pop{0%{transform:scale(.4);opacity:0}25%{transform:scale(1);opacity:1}100%{transform:scale(1.15);opacity:0}}
+/* 揭曉特寫 */
+#spot{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;text-align:center;
+  background:radial-gradient(55% 45% at 50% 50%,rgba(227,189,106,.2),rgba(227,189,106,0) 70%),rgba(6,10,26,.95)}
+#spot.on{display:flex;animation:fade .5s ease-out}
+#spot.off{animation:fade .6s ease-in reverse forwards}
+@keyframes fade{from{opacity:0}}
+#spot canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sp{position:relative}
+.sp small{display:block;font-size:6vh;font-weight:800;letter-spacing:.3em;color:var(--gold);margin-bottom:1vh;text-indent:.3em}
+.sp strong{display:block;font-weight:800;line-height:1.15;letter-spacing:.06em;color:var(--gold2);text-shadow:0 0 .25em rgba(227,189,106,.6)}
+.sp strong.drum{color:#fff;filter:blur(.12em);animation:drum .11s linear infinite,swell 2.6s ease-in forwards}
+@keyframes drum{0%{translate:-.02em .01em}25%{translate:.02em -.015em}50%{translate:-.015em -.01em}75%{translate:.02em .02em}100%{translate:0 0}}
+@keyframes swell{from{scale:.7;opacity:.5}to{scale:1.05;opacity:1}}
+.sp strong.pop{animation:pop 1.1s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{0%{scale:.3;filter:blur(.5em);opacity:0}55%{scale:1.12;filter:blur(0);opacity:1}100%{scale:1}}
+.sp em{display:block;font-style:normal;font-size:7vh;font-weight:800;margin-top:1.5vh;color:#fff;font-variant-numeric:tabular-nums;opacity:0;transition:opacity .5s}
+.sp em.on{opacity:1}
+.ring{position:absolute;left:50%;top:50%;width:30vh;height:30vh;margin:-15vh 0 0 -15vh;border-radius:50%;border:.5vh solid rgba(227,189,106,.5);
+  animation:ring 1.3s ease-out infinite;pointer-events:none}
+.ring:nth-child(2){animation-delay:.43s}.ring:nth-child(3){animation-delay:.86s}
+@keyframes ring{from{scale:.3;opacity:1}to{scale:2.6;opacity:0}}
+
 #net{position:fixed;right:1vw;bottom:1vh;font-size:1.6vh;color:#ffb4a6;display:none}
 #net.on{display:block}
 </style>
@@ -68,14 +88,11 @@ body.reveal #podium.show{display:flex}
     <h1 id="title">謝謝有你</h1>
     <p class="sub" id="sub">&nbsp;</p>
   </div>
-  <div class="right">
-    <div class="qr" id="qr" hidden><img id="qrimg" alt="填寫頁 QR code"><p>掃我<br>選 3 位<br>想感謝的人</p></div>
-    <div class="count"><b id="done">0</b><span id="total"></span><p id="countlabel">人已送出感謝</p></div>
-  </div>
+  <div class="count"><b id="done">0</b><span id="total"></span><p>人已送出感謝</p></div>
 </header>
 <div id="field"><div class="empty" id="empty">第一個名字，等你送出</div></div>
 <div id="podium"></div>
-<div id="cd"></div>
+<div id="spot"></div>
 <div id="net">連線中斷，重試中…</div>
 
 <script src="config.js"></script>
@@ -88,16 +105,14 @@ body.reveal #podium.show{display:flex}
   const nodes = new Map();
   const rand = Math.random;
   let W = 0, H = 0, F = 60;
-  let mode = 'open';        // 目前畫面：open（隨機浮動）／reveal（依票數）
+  let mode = 'open';        // 畫面狀態：open（隨機浮動）／reveal（依票數）
   let phase = '';           // 後端回報的階段
-  let counts = null;
+  let counts = [];          // 公布階段才有：[{name,count,rank}]
+  let steps = [];           // 公布順序，例如 [3,2,1]
+  let shown = 0;            // 已經揭曉到第幾組
+  let busy = false;         // 揭曉動畫播放中
   let lastOk = Date.now();
   let first = true;
-
-  const QR = new Image();
-  QR.onload = () => { $('qrimg').src = QR.src; showQr(); };
-  QR.src = 'qr.svg';
-  const showQr = () => { $('qr').hidden = !(QR.complete && QR.naturalWidth && phase === 'open'); };
 
   /* ---------- 大小 ---------- */
   const openScale = () => 0.34 + 0.66 * Math.pow(rand(), 1.6);
@@ -138,46 +153,96 @@ body.reveal #podium.show{display:flex}
   function applyOpen() {
     mode = 'open';
     document.body.classList.remove('reveal');
-    $('podium').classList.remove('show');
-    nodes.forEach((n) => { n.top = false; n.el.classList.remove('top'); n.ts = openScale(); });
+    nodes.forEach((n) => { n.top = false; n.el.classList.remove('top', 'hid'); n.ts = openScale(); });
     relayout();
   }
 
-  function applyReveal() {
+  // 依票數排大小；前三名裡還沒揭曉的維持模糊。justIn＝這次剛揭曉的名次（名次卡翻面用）
+  function applyReveal(justIn) {
     mode = 'reveal';
+    const open = steps.slice(0, shown);
     const by = {};
     let max = 1;
     counts.forEach((c) => { by[c.name] = c; if (c.count > max) max = c.count; });
     nodes.forEach((n) => {
       const c = by[n.name] || { count: 0, rank: 99 };
       n.ts = 0.2 + 0.8 * Math.pow(c.count / max, 0.85);
-      n.top = c.rank <= 3;
+      n.top = steps.includes(c.rank);
       n.el.classList.toggle('top', n.top);
+      n.el.classList.toggle('hid', n.top && !open.includes(c.rank));
       n.el.lastChild.textContent = n.top ? '第 ' + c.rank + ' 名・' + c.count + ' 票' : '';
     });
     document.body.classList.add('reveal');
-    const pods = [1, 2, 3].map((r) => {
+    $('podium').innerHTML = steps.slice().sort((a, b) => a - b).map((r) => {
       const who = counts.filter((c) => c.rank === r);
-      if (!who.length) return '';
-      return '<div class="pod r' + r + '"><small>第 ' + r + ' 名</small><strong>' + who.map((c) => esc(c.name)).join('、') +
+      if (!open.includes(r)) return '<div class="pod wait r' + r + '"><small>第 ' + r + ' 名</small><strong>？？？</strong><em>0 票</em></div>';
+      return '<div class="pod r' + r + (r === justIn ? ' in' : '') + '"><small>第 ' + r + ' 名</small><strong>' + who.map((c) => esc(c.name)).join('、') +
         '</strong><em>' + who[0].count + ' 票' + (who.length > 1 ? '・並列' : '') + '</em></div>';
     }).join('');
-    $('podium').innerHTML = pods;
+    $('title').textContent = shown >= steps.length && steps.length ? '謝謝你們' : '最多人想感謝的是';
     relayout();
-    setTimeout(() => { if (mode === 'reveal') { $('podium').classList.add('show'); relayout(); } }, 3500);
   }
 
-  function countdown(done) {
-    const cd = $('cd');
-    let k = 3;
-    cd.classList.add('on');
-    const step = () => {
-      if (k === 0) { cd.classList.remove('on'); cd.innerHTML = ''; return done(); }
-      cd.innerHTML = '<b>' + k + '</b>';
-      k--;
-      setTimeout(step, 1000);
-    };
-    step();
+  /* ---------- 揭曉特寫：鼓點 → 名字炸出來 → 票數跳上去 → 彩帶 ---------- */
+  function confetti(canvas, amount) {
+    const ctx = canvas.getContext('2d');
+    const w = canvas.width = innerWidth, h = canvas.height = innerHeight;
+    const cols = ['#f6e2ad', '#e3bd6a', '#ffffff', '#bcd0ff', '#d9b565'];
+    const ps = [];
+    for (let i = 0; i < amount; i++) {
+      const a = rand() * Math.PI * 2, v = (0.25 + rand() * 0.75) * h * 0.9;
+      ps.push({ x: w / 2, y: h * 0.48, vx: Math.cos(a) * v, vy: Math.sin(a) * v - h * 0.35, r: rand() * 6.28, vr: (rand() - 0.5) * 12,
+        w: 8 + rand() * 12, hgt: 5 + rand() * 8, c: cols[i % cols.length], life: 2.6 + rand() * 1.6 });
+    }
+    let last = performance.now(), t = 0;
+    (function tick(now) {
+      const dt = Math.min((now - last) / 1000, 0.05); last = now; t += dt;
+      ctx.clearRect(0, 0, w, h);
+      let alive = false;
+      for (const p of ps) {
+        if (t > p.life) continue;
+        alive = true;
+        p.vy += h * 0.9 * dt; p.vx *= 1 - 0.9 * dt; p.vy *= 1 - 0.5 * dt;
+        p.x += p.vx * dt; p.y += p.vy * dt; p.r += p.vr * dt;
+        ctx.save(); ctx.globalAlpha = Math.min(1, (p.life - t) * 1.5);
+        ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c;
+        ctx.fillRect(-p.w / 2, -p.hgt / 2 * Math.abs(Math.cos(p.r * 1.7)), p.w, p.hgt * Math.abs(Math.cos(p.r * 1.7)) + 1);
+        ctx.restore();
+      }
+      if (alive && canvas.isConnected) requestAnimationFrame(tick);
+    })(last);
+  }
+
+  function spotlight(rank, done) {
+    const who = counts.filter((c) => c.rank === rank);
+    const names = who.map((c) => c.name).join('、');
+    const chars = Math.max(Array.from(names).length, 3);
+    const spot = $('spot');
+    spot.className = 'on';
+    spot.innerHTML = '<canvas></canvas><div class="ring"></div><div class="ring"></div><div class="ring"></div>' +
+      '<div class="sp"><small>第 ' + rank + ' 名' + (who.length > 1 ? '・並列' : '') + '</small><strong class="drum">？？？</strong><em>0 票</em></div>';
+    const strong = spot.querySelector('strong'), em = spot.querySelector('em');
+    strong.style.fontSize = 'min(' + (rank === 1 ? 30 : 26) + 'vh,' + (78 / chars).toFixed(1) + 'vw)';
+    setTimeout(() => {                     // 名字炸出來
+      spot.querySelectorAll('.ring').forEach((r) => r.remove());
+      strong.textContent = names;
+      strong.className = 'pop';
+      confetti(spot.querySelector('canvas'), rank === 1 ? 260 : 140);
+      shown = steps.indexOf(rank) + 1;     // 這時候底下的字雲也同步解除模糊（被特寫蓋著）
+      applyReveal(rank);
+    }, 2700);
+    setTimeout(() => {                     // 票數跳上去
+      em.classList.add('on');
+      const total = who[0].count, t0 = performance.now();
+      (function up(now) {
+        const k = Math.min(1, (now - t0) / 900);
+        em.textContent = Math.round(total * k) + ' 票';
+        if (k < 1) requestAnimationFrame(up);
+      })(t0);
+    }, 3700);
+    if (rank === 1) setTimeout(() => confetti(spot.querySelector('canvas'), 200), 5200);
+    setTimeout(() => { spot.className = 'on off'; }, rank === 1 ? 10500 : 8200);
+    setTimeout(() => { spot.className = ''; spot.innerHTML = ''; done(); }, rank === 1 ? 11200 : 8900);
   }
 
   /* ---------- 浮動 ---------- */
@@ -229,6 +294,9 @@ body.reveal #podium.show{display:flex}
       const v = Math.hypot(n.vx, n.vy);
       if (v > 140) { n.vx *= 140 / v; n.vy *= 140 / v; }
       n.x += n.vx * dt; n.y += n.vy * dt;
+      // 不讓名字被畫面邊緣（或下方名次卡）切掉
+      if (n.w < W) n.x = Math.max(hw * 0.92, Math.min(W - hw * 0.92, n.x));
+      if (n.h < H) n.y = Math.max(hh * 0.92, Math.min(H - hh * 0.92, n.y));
       n.el.style.transform = 'translate3d(' + n.x.toFixed(1) + 'px,' + n.y.toFixed(1) + 'px,0) translate(-50%,-50%) scale(' + n.s.toFixed(3) + ')';
     }
     requestAnimationFrame(frame);
@@ -236,17 +304,17 @@ body.reveal #podium.show{display:flex}
 
   /* ---------- 抓資料 ---------- */
   const TEXT = {
-    open: ['謝謝有你', '掃 QR code，選 3 位你最想感謝的同仁'],
+    open: ['謝謝有你', '掃桌上的 QR code，選 3 位你最想感謝的同仁'],
     closed: ['謝謝有你', '填寫已截止，前三名在「感恩時刻」公布'],
     reveal: ['最多人想感謝的是', '謝謝你們，讓昌峰更好'],
   };
 
   function apply(d) {
-    const was = phase;
+    if (busy) return;                      // 揭曉動畫播到一半不換畫面，下一輪再接
     phase = d.phase;
-    let added = 0;
-    d.names.forEach((name) => { if (!nodes.has(name)) { add(name, !first); added++; } });
-    nodes.forEach((n, name) => { if (!d.names.includes(name)) { n.el.remove(); nodes.delete(name); added++; } });
+    let changed = 0;
+    d.names.forEach((name) => { if (!nodes.has(name)) { add(name, !first); changed++; } });
+    nodes.forEach((n, name) => { if (!d.names.includes(name)) { n.el.remove(); nodes.delete(name); changed++; } });
     $('empty').style.display = nodes.size ? 'none' : '';
     const doneEl = $('done');
     if (doneEl.textContent !== String(d.done)) {
@@ -254,21 +322,25 @@ body.reveal #podium.show{display:flex}
       if (!first) { doneEl.classList.remove('bump'); void doneEl.offsetWidth; doneEl.classList.add('bump'); }
     }
     $('total').textContent = '／' + d.total;
-    $('title').textContent = TEXT[phase][0];
     $('sub').textContent = TEXT[phase][1];
-    showQr();
 
     if (phase === 'reveal' && d.counts) {
-      const changed = JSON.stringify(d.counts) !== JSON.stringify(counts);
+      const sameData = JSON.stringify(d.counts) === JSON.stringify(counts);
       counts = d.counts;
-      if (mode !== 'reveal' && mode !== 'counting') {
-        if (first || was === '') applyReveal();           // 重新整理頁面時直接顯示，不再倒數
-        else { mode = 'counting'; countdown(applyReveal); }
-      } else if (mode === 'reveal' && (changed || added)) applyReveal();
-    } else if (phase !== 'reveal') {
-      counts = null;
+      steps = d.steps || [];
+      const target = Math.min(d.step || 0, steps.length);
+      if (mode === 'reveal' && !first && target === shown + 1) {
+        busy = true;                       // 剛好往前一步 → 播揭曉特寫
+        spotlight(steps[shown], () => { busy = false; });
+      } else if (mode !== 'reveal' || target !== shown || !sameData || changed) {
+        shown = target;                    // 剛進公布階段、重新整理、蓋回去重來 → 直接到位
+        applyReveal();
+      }
+    } else {
+      counts = []; steps = []; shown = 0;
+      $('title').textContent = TEXT[phase][0];
       if (mode !== 'open') applyOpen();
-      else if (added) relayout();
+      else if (changed) relayout();
     }
     first = false;
   }
