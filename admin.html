@@ -113,6 +113,26 @@ tr.top td{background:var(--gold-soft);font-weight:700}
     try { S.key = localStorage.getItem(KEY) || ''; } catch (e) {}
   }
 
+  // 感謝狀用的清單：一列一則感謝，依票數由多到少
+  function downloadCsv() {
+    const d = S.data;
+    const group = {};
+    d.roster.forEach((p) => { group[p.name] = p.group; });
+    const cell = (v) => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+    const rows = [['被感謝的人', '單位', '名次', '票數', '寫的人', '寫的人單位', '原因']];
+    d.tally.forEach((t) => ((d.notes || {})[t.name] || []).forEach((x) => {
+      rows.push([t.name, group[t.name] || '', t.rank, t.count, x.from, group[x.from] || '', x.why]);
+    }));
+    const now = new Date();
+    const two = (n) => String(n).padStart(2, '0');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['\ufeff' + rows.map((r) => r.map(cell).join(',')).join('\r\n') + '\r\n'], { type: 'text/csv;charset=utf-8' }));
+    a.download = '感謝原因_' + now.getFullYear() + two(now.getMonth() + 1) + two(now.getDate()) + '_' + two(now.getHours()) + two(now.getMinutes()) + '.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    toast('已下載 ' + (rows.length - 1) + ' 則');
+  }
+
   function toast(msg) {
     const t = document.getElementById('toast');
     t.textContent = msg; t.style.display = 'block';
@@ -212,7 +232,8 @@ tr.top td{background:var(--gold-soft);font-weight:700}
           '</table><p>同票並列；色底是前三名（含並列）。</p>' : '<p>還沒有人填寫。</p>') +
         '</details></div>' +
       '<div class="card"><details id="notes"' + (S.openNotes ? ' open' : '') + '><summary>大家寫的感謝原因（公布前請勿外流）</summary>' +
-        (d.tally.length ? d.tally.map((t) => '<section class="note-of"><h3>' + esc(t.name) + ' <small>第 ' + t.rank + ' 名・' + t.count + ' 票</small></h3><ul>' +
+        (d.tally.length ? '<p><button class="act" id="csv">下載 CSV（做感謝狀用）</button></p><p>一列一則：被感謝的人、寫的人、原因。原始資料都存在試算表「回覆」分頁。</p>' +
+          d.tally.map((t) => '<section class="note-of"><h3>' + esc(t.name) + ' <small>第 ' + t.rank + ' 名・' + t.count + ' 票</small></h3><ul>' +
           ((d.notes || {})[t.name] || []).map((x) => '<li>' + (x.why ? esc(x.why) : '<span class="none">（沒寫原因）</span>') + '<small>' + esc(x.from) + '</small></li>').join('') +
           '</ul></section>').join('') : '<p>還沒有人填寫。</p>') +
         '</details></div>';
@@ -231,13 +252,14 @@ tr.top td{background:var(--gold-soft);font-weight:700}
     if (!t || t.disabled) return;
     if (t.id === 'login') { S.key = document.getElementById('pw').value.trim(); try { localStorage.setItem(KEY, S.key); } catch (err) {} return call({ a: 'admin' }); }
     if (t.dataset.filter) { S.filter = t.dataset.filter; return render(); }
+    if (t.id === 'csv') return downloadCsv();
     if (t.dataset.redeem) { t.disabled = true; return call({ a: 'redeem', name: t.dataset.redeem }); }
     if (t.dataset.undo) {
       S.ask = { title: '取消「' + t.dataset.undo + '」的已領紀錄？', text: '會變回「待領」，可以再按一次發紅包。', yes: '取消已領', body: { a: 'redeem', name: t.dataset.undo, on: false } };
       return renderModal();
     }
     if (t.dataset.revoke) {
-      S.ask = { title: '撤銷「' + t.dataset.revoke + '」的填寫？', text: '這筆會整筆刪掉，本人可以重新填。只有填錯人（選成別人的名字）時才用。', yes: '撤銷這筆', bad: true, body: { a: 'revoke', name: t.dataset.revoke } };
+      S.ask = { title: '撤銷「' + t.dataset.revoke + '」的填寫？', text: '這筆不再列入統計，本人可以重新填（原本寫的內容會留在試算表「已撤銷」分頁）。只有填錯人（選成別人的名字）時才用。', yes: '撤銷這筆', bad: true, body: { a: 'revoke', name: t.dataset.revoke } };
       return renderModal();
     }
     if (t.dataset.phase) {
