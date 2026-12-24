@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light">
+<title>感恩活動｜2027 昌峰忘年會</title>
+<style>
+:root{
+  --paper:#f5f2ea; --card:#fff; --ink:#17233f; --ink2:#55607a; --mute:#8d93a3;
+  --line:#e2dccd; --gold:#a57c2c; --gold-soft:#f3e9d2; --navy:#1b2a4e; --ok:#1f7a55; --bad:#b3402e;
+  --r:14px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+  font-size:17px;line-height:1.5;min-height:100dvh}
+button,input{font:inherit;color:inherit}
+.wrap{max-width:640px;margin:0 auto;padding:20px 16px calc(32px + env(safe-area-inset-bottom))}
+.wrap.has-bar{padding-bottom:calc(190px + env(safe-area-inset-bottom))}
+
+.eyebrow{margin:0 0 6px;font-size:14px;font-weight:700;color:var(--gold);letter-spacing:.04em}
+h1{margin:0;font-size:27px;line-height:1.3;font-weight:800;text-wrap:balance}
+.sub{margin:8px 0 0;color:var(--ink2);font-size:16px}
+.sub button{background:none;border:0;padding:0 2px;color:var(--gold);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.rule{width:44px;height:4px;background:var(--gold);border-radius:2px;margin:14px 0 18px}
+
+.search{position:sticky;top:0;z-index:5;background:var(--paper);padding:8px 0 10px;margin:0 0 4px}
+.search input{width:100%;height:50px;border:1.5px solid var(--line);border-radius:var(--r);background:var(--card);
+  padding:0 16px;font-size:17px;outline:none}
+.search input:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(27,42,78,.12)}
+
+.group{margin:0 0 20px}
+.group h2{display:flex;align-items:baseline;gap:8px;margin:0 0 10px;font-size:15px;font-weight:700;color:var(--ink2)}
+.group h2::before{content:"";width:8px;height:8px;background:var(--gold);border-radius:2px;transform:translateY(-1px)}
+.group h2 small{font-weight:500;color:var(--mute);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+@media (min-width:520px){.grid{grid-template-columns:repeat(4,1fr)}}
+.name{position:relative;height:56px;border:1.5px solid var(--line);border-radius:var(--r);background:var(--card);
+  font-size:19px;font-weight:650;letter-spacing:.02em;display:flex;align-items:center;justify-content:center;
+  transition:transform .08s,background .12s,border-color .12s,color .12s;cursor:pointer}
+.name:active{transform:scale(.96)}
+.name[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 0 0 3px var(--gold-soft)}
+.name[aria-pressed="true"]::after{content:"✓";position:absolute;top:2px;right:8px;font-size:13px;color:#e9cf8f}
+.name:disabled{background:transparent;color:var(--mute);border-style:dashed;cursor:default;flex-direction:column;line-height:1.15;font-size:17px}
+.name:disabled:active{transform:none}
+.name:disabled small{font-size:11px;font-weight:500}
+.name:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.empty{color:var(--mute);text-align:center;padding:28px 0}
+
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--card);border-top:1px solid var(--line);
+  box-shadow:0 -8px 24px rgba(23,35,63,.08);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.bar-in{max-width:640px;margin:0 auto}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.slot{height:42px;border-radius:10px;border:1.5px dashed var(--line);color:var(--mute);font-size:14px;
+  display:flex;align-items:center;justify-content:center;gap:6px;background:none;padding:0 6px;min-width:0}
+.slot.on{border:1.5px solid var(--gold);background:var(--gold-soft);color:var(--ink);font-size:17px;font-weight:700}
+.slot.on span{color:var(--gold);font-weight:400;font-size:15px}
+.hint{min-height:20px;margin:0 0 8px;font-size:14px;color:var(--bad);text-align:center}
+.btn{width:100%;height:56px;border:0;border-radius:var(--r);background:var(--navy);color:#fff;font-size:19px;font-weight:700;cursor:pointer}
+.btn:disabled{background:#c9ccd6;color:#fff;cursor:default}
+.btn.ghost{background:none;color:var(--ink);border:1.5px solid var(--line)}
+.btn.gold{background:var(--gold)}
+
+.veil{position:fixed;inset:0;z-index:20;background:rgba(23,35,63,.55);display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:100%;max-width:640px;background:var(--card);border-radius:22px 22px 0 0;padding:24px 20px calc(20px + env(safe-area-inset-bottom));
+  animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sheet h2{margin:0 0 4px;font-size:22px}
+.sheet p{margin:0 0 14px;color:var(--ink2)}
+.picked{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.picked li{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:var(--gold-soft);font-size:20px;font-weight:700}
+.picked li i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#fff;font-size:14px;
+  display:flex;align-items:center;justify-content:center}
+.warn{font-size:14px;color:var(--ink2);margin:0 0 14px}
+.row{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
+.err{margin:0 0 12px;padding:10px 12px;border-radius:10px;background:#fbeae6;color:var(--bad);font-size:15px}
+
+.center{min-height:calc(100dvh - 60px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}
+.ticket{width:100%;max-width:420px;background:var(--card);border-radius:24px;padding:30px 22px 26px;position:relative;overflow:hidden;
+  box-shadow:0 14px 40px rgba(23,35,63,.12)}
+.ticket::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;
+  background:repeating-linear-gradient(110deg,var(--gold) 0 18px,var(--navy) 18px 36px);background-size:200% 100%;animation:slide 1.6s linear infinite}
+@keyframes slide{to{background-position:-73px 0}}
+.tick{width:92px;height:92px;margin:6px auto 12px;display:block}
+.tick circle{fill:none;stroke:var(--ok);stroke-width:5;stroke-dasharray:264;stroke-dashoffset:264;animation:draw .6s ease-out forwards}
+.tick path{fill:none;stroke:var(--ok);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:draw .35s .5s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.who{margin:0;font-size:46px;font-weight:800;letter-spacing:.06em;line-height:1.2}
+.state{margin:4px 0 18px;font-size:19px;font-weight:700;color:var(--ok)}
+.clock{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:var(--paper);
+  font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.clock::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--bad);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.15}}
+.clock-note{margin:6px 0 20px;font-size:13px;color:var(--mute)}
+.next{margin:0;padding-top:18px;border-top:1.5px dashed var(--line);font-size:18px;font-weight:700;line-height:1.5}
+.next small{display:block;font-size:14px;font-weight:500;color:var(--ink2);margin-top:2px}
+.big{font-size:54px;line-height:1;margin-bottom:8px}
+.spinner{width:34px;height:34px;border:4px solid var(--line);border-top-color:var(--navy);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition:none!important}.tick circle,.tick path{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap"></div>
+<div id="bar"></div>
+<div id="modal"></div>
+
+<script src="config.js"></script>
+<script src="shared.js"></script>
+<script>
+(function () {
+  const KEY = 'thanks2027';
+  const kiosk = new URLSearchParams(location.search).has('kiosk');
+  const $wrap = document.getElementById('wrap');
+  const $bar = document.getElementById('bar');
+  const $modal = document.getElementById('modal');
+
+  const S = { step: 'loading', roster: [], done: [], phase: 'open', me: '', picks: [], q: '', hint: '', err: '', sending: false, doneAt: 0 };
+  let clockTimer = 0;
+
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } };
+  const save = (v) => { try { v ? localStorage.setItem(KEY, JSON.stringify(v)) : localStorage.removeItem(KEY); } catch (e) {} };
+  const token = () => {
+    const a = new Uint8Array(12);
+    crypto.getRandomValues(a);
+    return Array.from(a, (b) => b.toString(16).padStart(2, '0')).join('');
+  };
+
+  const noDraw = () => S.roster.some((p) => p.name === S.me && p.noDraw);
+
+  const head = (title, sub) =>
+    '<p class="eyebrow">2027 昌峰忘年會｜感恩活動</p><h1>' + title + '</h1>' + (sub ? '<p class="sub">' + sub + '</p>' : '') + '<div class="rule"></div>';
+
+  function grid(kind) {
+    const q = S.q.trim();
+    const html = groupRoster(S.roster).map((g) => {
+      const people = g.people.filter((p) => !(kind === 'pick' && p.name === S.me) && (!q || p.name.includes(q)));
+      if (!people.length) return '';
+      const cells = people.map((p) => {
+        if (kind === 'who') {
+          const filled = S.done.includes(p.name);
+          return '<button class="name" data-who="' + esc(p.name) + '"' + (filled ? ' disabled' : '') + '>' + esc(p.name) + (filled ? '<small>已填</small>' : '') + '</button>';
+        }
+        return '<button class="name" data-pick="' + esc(p.name) + '" aria-pressed="' + S.picks.includes(p.name) + '">' + esc(p.name) + '</button>';
+      }).join('');
+      return '<section class="group"><h2>' + esc(g.group) + ' <small>' + people.length + ' 位</small></h2><div class="grid">' + cells + '</div></section>';
+    }).join('');
+    return html || '<p class="empty">找不到「' + esc(q) + '」，換個字試試</p>';
+  }
+
+  const searchBox = () =>
+    '<div class="search"><input id="q" type="search" inputmode="text" autocomplete="off" placeholder="輸入姓或名，快速找人" value="' + esc(S.q) + '" aria-label="搜尋姓名"></div>';
+
+  function renderBar() {
+    if (S.step !== 'pick') { $bar.innerHTML = ''; return; }
+    const left = 3 - S.picks.length;
+    const slots = [0, 1, 2].map((i) => S.picks[i]
+      ? '<button class="slot on" data-unpick="' + esc(S.picks[i]) + '" aria-label="取消 ' + esc(S.picks[i]) + '">' + esc(S.picks[i]) + '<span>✕</span></button>'
+      : '<div class="slot">第 ' + (i + 1) + ' 位</div>').join('');
+    $bar.innerHTML = '<div class="bar"><div class="bar-in"><div class="slots">' + slots + '</div>' +
+      '<p class="hint" role="status">' + esc(S.hint) + '</p>' +
+      '<button class="btn" id="go"' + (left ? ' disabled' : '') + '>' + (left ? '還要再選 ' + left + ' 位' : '下一步：確認送出') + '</button></div></div>';
+  }
+
+  function renderModal() {
+    if (S.step !== 'confirm') { $modal.innerHTML = ''; return; }
+    $modal.innerHTML = '<div class="veil"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="ct">' +
+      '<h2 id="ct">確認送出？</h2><p>' + esc(S.me) + ' 最想感謝的三位：</p>' +
+      '<ul class="picked">' + S.picks.map((n, i) => '<li><i>' + (i + 1) + '</i>' + esc(n) + '</li>').join('') + '</ul>' +
+      (S.err ? '<p class="err" role="alert">' + esc(S.err) + '</p>' : '<p class="warn">送出後就不能修改了。</p>') +
+      '<div class="row"><button class="btn ghost" id="back"' + (S.sending ? ' disabled' : '') + '>回去修改</button>' +
+      '<button class="btn gold" id="send"' + (S.sending ? ' disabled' : '') + '>' + (S.sending ? '送出中…' : '確認送出') + '</button></div></div></div>';
+  }
+
+  function render() {
+    clearInterval(clockTimer);
+    $wrap.classList.toggle('has-bar', S.step === 'pick' || S.step === 'confirm');
+    const keepList = S.step === 'confirm';
+    if (S.step === 'loading') {
+      $wrap.innerHTML = '<div class="center"><div class="spinner"></div><p class="sub">載入名單中…</p></div>';
+    } else if (S.step === 'fail') {
+      $wrap.innerHTML = '<div class="center"><div class="big">📶</div><h1>連不上，再試一次</h1><p class="sub">請確認手機有網路</p><div style="height:16px"></div><button class="btn" id="retry" style="max-width:280px">重新載入</button></div>';
+    } else if (S.step === 'closed') {
+      $wrap.innerHTML = '<div class="center"><div class="big">🧧</div><h1>填寫已截止</h1><p class="sub">前三名會在「感恩時刻」公布，敬請期待。</p></div>';
+    } else if (S.step === 'who') {
+      $wrap.innerHTML = head('你是哪一位？', '先點自己的名字') + searchBox() + '<div id="list">' + grid('who') + '</div>';
+    } else if (S.step === 'pick' || keepList) {
+      if (!keepList || !document.getElementById('list')) {
+        $wrap.innerHTML = head('選 3 位最想感謝的同仁', '你是 <b>' + esc(S.me) + '</b>。<button id="notme">不是你？重選</button>') + searchBox() + '<div id="list">' + grid('pick') + '</div>';
+      }
+    } else if (S.step === 'done') {
+      $wrap.innerHTML = '<div class="center"><div class="ticket">' +
+        '<svg class="tick" viewBox="0 0 92 92" aria-hidden="true"><circle cx="46" cy="46" r="42"/><path d="M28 47l13 13 24-27"/></svg>' +
+        '<p class="who">' + esc(S.me) + '</p><p class="state">已完成感恩填寫</p>' +
+        '<div class="clock" id="clock" aria-label="現在時間"></div><p class="clock-note">時間會跳動，截圖無效' + (S.doneAt > 1 ? '・' + hm(S.doneAt) + ' 送出' : '') + '</p>' +
+        (noDraw() ? '<p class="next">謝謝你的感謝<small>前三名會在「感恩時刻」公布</small></p>'
+          : '<p class="next">請出示這個畫面給報到組<small>核對後到紅包牆抽一包紅包</small></p>') +
+        (kiosk ? '<div style="height:18px"></div><button class="btn" id="nextone">換下一位填寫</button>' : '') +
+        '</div></div>';
+      const tickClock = () => { const c = document.getElementById('clock'); if (c) c.textContent = hms(Date.now()); };
+      tickClock();
+      clockTimer = setInterval(tickClock, 1000);
+    }
+    renderBar();
+    renderModal();
+  }
+
+  function refreshList() {
+    const list = document.getElementById('list');
+    if (list) list.innerHTML = grid(S.step === 'who' ? 'who' : 'pick');
+  }
+
+  const ERR = {
+    closed: '填寫已經截止了。',
+    busy: '現在同時送出的人比較多，請再按一次。',
+    need_three: '要剛好選 3 位。',
+    self: '不能選自己。',
+    duplicate: '3 位不能重複。',
+    unknown_voter: '名單剛更新過，請重新整理頁面再填。',
+    unknown_pick: '名單剛更新過，請重新整理頁面再填。',
+  };
+
+  async function send() {
+    if (S.sending) return;
+    S.sending = true; S.err = ''; renderModal();
+    S.token = S.token || token();
+    try {
+      const r = await api.post({ a: 'submit', voter: S.me, picks: S.picks, token: S.token });
+      S.sending = false;
+      if (r.ok) {
+        S.doneAt = r.time || Date.now();
+        if (!kiosk) save({ voter: S.me, time: S.doneAt, token: S.token });
+        S.step = 'done';
+        window.scrollTo(0, 0);
+        return render();
+      }
+      S.err = r.error === 'already' ? '「' + S.me + '」已經填過了。如果不是你本人填的，請找報到組處理。' : (ERR[r.error] || '送出失敗，請再試一次。');
+    } catch (e) {
+      S.sending = false;
+      S.err = '網路不穩，沒送出去。請再按一次「確認送出」。';
+    }
+    renderModal();
+  }
+
+  async function boot() {
+    S.step = 'loading'; render();
+    let r;
+    try {
+      r = await api.get('roster');
+      if (!r.ok) throw new Error(r.error);
+    } catch (e) {
+      S.step = 'fail'; return render();
+    }
+    S.roster = r.roster; S.done = r.done; S.phase = r.phase;
+    const mine = kiosk ? null : load();
+    if (mine && S.done.includes(mine.voter)) {
+      S.me = mine.voter; S.doneAt = mine.time; S.step = 'done';
+    } else {
+      if (mine) save(null); // 後台撤銷或清過測試資料 → 這支手機可以重填
+      S.me = ''; S.picks = []; S.q = ''; S.token = '';
+      S.step = S.phase === 'open' ? 'who' : 'closed';
+    }
+    render();
+  }
+
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest('button');
+    if (!t || t.disabled) return;
+    if (t.dataset.who) {
+      S.me = t.dataset.who; S.picks = []; S.q = ''; S.hint = ''; S.step = 'pick';
+      window.scrollTo(0, 0);
+      return render();
+    }
+    if (t.dataset.pick || t.dataset.unpick) {
+      const n = t.dataset.pick || t.dataset.unpick;
+      const i = S.picks.indexOf(n);
+      S.hint = '';
+      if (i >= 0) S.picks.splice(i, 1);
+      else if (S.picks.length >= 3) S.hint = '最多 3 位，想換人請先點掉一位';
+      else S.picks.push(n);
+      document.querySelectorAll('[data-pick]').forEach((b) => b.setAttribute('aria-pressed', S.picks.includes(b.dataset.pick)));
+      return renderBar();
+    }
+    if (t.id === 'notme') { S.step = 'who'; S.me = ''; S.picks = []; S.q = ''; return render(); }
+    if (t.id === 'go') { S.step = 'confirm'; S.err = ''; return renderModal(); }
+    if (t.id === 'back') { S.step = 'pick'; return renderModal(); }
+    if (t.id === 'send') return send();
+    if (t.id === 'retry' || t.id === 'nextone') return boot();
+  });
+
+  document.addEventListener('input', (e) => {
+    if (e.target.id === 'q') { S.q = e.target.value; refreshList(); }
+  });
+
+  boot();
+})();
+</script>
+</body>
+</html>

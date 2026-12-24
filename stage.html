@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>舞台｜感恩活動</title>
+<style>
+:root{--bg0:#0b1430;--bg1:#1b2a4e;--gold:#e3bd6a;--gold2:#f6e2ad;--ink:#fff;--dim:#9fb0d6}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:radial-gradient(120% 90% at 50% 40%,var(--bg1) 0%,var(--bg0) 70%);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+  display:flex;flex-direction:column;user-select:none}
+body.idle{cursor:none}
+
+header{flex:none;display:flex;align-items:center;justify-content:space-between;gap:3vw;padding:2.6vh 3.2vw 1vh}
+.eyebrow{margin:0 0 .6vh;font-size:1.9vh;font-weight:700;letter-spacing:.14em;color:var(--gold)}
+h1{margin:0;font-size:6.4vh;line-height:1.15;font-weight:800;letter-spacing:.04em}
+.sub{margin:.8vh 0 0;font-size:2.5vh;color:var(--dim)}
+.right{display:flex;align-items:center;gap:2.2vw}
+.count{text-align:right;line-height:1}
+.count b{font-size:8vh;font-weight:800;font-variant-numeric:tabular-nums;color:var(--gold2);display:inline-block}
+.count b.bump{animation:bump .5s ease-out}
+@keyframes bump{30%{transform:scale(1.25)}}
+.count span{font-size:3vh;color:var(--dim);font-variant-numeric:tabular-nums}
+.count p{margin:.8vh 0 0;font-size:2vh;color:var(--dim);letter-spacing:.08em}
+.qr{display:flex;align-items:center;gap:1vw;background:#fff;color:#17233f;border-radius:1.6vh;padding:1vh 1.2vw 1vh 1vh}
+.qr img{width:13vh;height:13vh;display:block}
+.qr p{margin:0;font-size:2.1vh;font-weight:800;line-height:1.35}
+.qr[hidden]{display:none}
+
+#field{flex:1;position:relative;min-height:0;overflow:hidden}
+.n{position:absolute;left:0;top:0;white-space:nowrap;font-weight:800;line-height:1.2;letter-spacing:.03em;text-align:center;
+  will-change:transform;transition:color 1.2s,opacity 1.2s,text-shadow 1.2s;opacity:.92}
+.n b{font-weight:inherit;display:block}
+.n i{display:none;font-style:normal;font-size:.24em;font-weight:700;letter-spacing:.1em;margin-top:.1em}
+.n.fresh{color:var(--gold2)!important;text-shadow:0 0 .35em rgba(246,226,173,.9)}
+body.reveal .n{color:#c9d5f2!important;opacity:.5}
+body.reveal .n.top{color:var(--gold2)!important;opacity:1;text-shadow:0 0 .3em rgba(227,189,106,.55);z-index:2}
+body.reveal .n.top i{display:block;color:var(--gold)}
+.empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:4vh;color:var(--dim);letter-spacing:.1em;opacity:.7}
+
+#podium{flex:none;display:none;justify-content:center;gap:1.6vw;padding:0 3vw 3vh}
+body.reveal #podium.show{display:flex}
+.pod{min-width:20vw;max-width:30vw;border-radius:2vh;padding:1.8vh 2vw;text-align:center;background:rgba(255,255,255,.07);
+  border:1px solid rgba(227,189,106,.35);animation:rise .7s ease-out both}
+.pod:nth-child(2){animation-delay:.25s}.pod:nth-child(3){animation-delay:.5s}
+@keyframes rise{from{transform:translateY(4vh);opacity:0}}
+.pod small{display:block;font-size:2.1vh;font-weight:700;letter-spacing:.18em;color:var(--gold)}
+.pod strong{display:block;font-size:5.2vh;line-height:1.25;font-weight:800;margin:.4vh 0;text-wrap:balance}
+.pod em{font-style:normal;font-size:2.3vh;color:var(--dim)}
+.pod.r1{background:rgba(227,189,106,.16);border-color:var(--gold)}
+.pod.r1 strong{color:var(--gold2)}
+
+#cd{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(8,14,34,.82);z-index:20}
+#cd.on{display:flex}
+#cd b{font-size:46vh;font-weight:800;color:var(--gold2);animation:pop 1s ease-out both}
+@keyframes pop{0%{transform:scale(.4);opacity:0}25%{transform:scale(1);opacity:1}100%{transform:scale(1.15);opacity:0}}
+#net{position:fixed;right:1vw;bottom:1vh;font-size:1.6vh;color:#ffb4a6;display:none}
+#net.on{display:block}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <p class="eyebrow">2027 昌峰忘年會｜感恩活動</p>
+    <h1 id="title">謝謝有你</h1>
+    <p class="sub" id="sub">&nbsp;</p>
+  </div>
+  <div class="right">
+    <div class="qr" id="qr" hidden><img id="qrimg" alt="填寫頁 QR code"><p>掃我<br>選 3 位<br>想感謝的人</p></div>
+    <div class="count"><b id="done">0</b><span id="total"></span><p id="countlabel">人已送出感謝</p></div>
+  </div>
+</header>
+<div id="field"><div class="empty" id="empty">第一個名字，等你送出</div></div>
+<div id="podium"></div>
+<div id="cd"></div>
+<div id="net">連線中斷，重試中…</div>
+
+<script src="config.js"></script>
+<script src="shared.js"></script>
+<script>
+(function () {
+  const field = document.getElementById('field');
+  const $ = (id) => document.getElementById(id);
+  const PAL = ['#ffffff', '#f1d9a0', '#bcd0ff', '#e8ecf7', '#d9b565', '#ffffff'];
+  const nodes = new Map();
+  const rand = Math.random;
+  let W = 0, H = 0, F = 60;
+  let mode = 'open';        // 目前畫面：open（隨機浮動）／reveal（依票數）
+  let phase = '';           // 後端回報的階段
+  let counts = null;
+  let lastOk = Date.now();
+  let first = true;
+
+  const QR = new Image();
+  QR.onload = () => { $('qrimg').src = QR.src; showQr(); };
+  QR.src = 'qr.svg';
+  const showQr = () => { $('qr').hidden = !(QR.complete && QR.naturalWidth && phase === 'open'); };
+
+  /* ---------- 大小 ---------- */
+  const openScale = () => 0.34 + 0.66 * Math.pow(rand(), 1.6);
+
+  function relayout() {
+    const r = field.getBoundingClientRect();
+    W = r.width; H = r.height;
+    let sum = 0;
+    nodes.forEach((n) => { sum += n.chars * (mode === 'reveal' ? n.ts * n.ts * (n.top ? 1.35 : 1) : 0.4); });
+    sum = Math.max(sum, 6);
+    const cover = mode === 'reveal' ? 0.3 : 0.32;
+    F = Math.min(Math.sqrt((cover * W * H) / (1.3 * sum)), H * (mode === 'reveal' ? 0.3 : 0.24));
+    field.style.fontSize = F + 'px';
+  }
+
+  function add(name, fresh) {
+    const el = document.createElement('div');
+    el.className = 'n';
+    const b = document.createElement('b');
+    b.textContent = name;
+    el.appendChild(b);
+    el.appendChild(document.createElement('i'));
+    el.style.color = PAL[Math.floor(rand() * PAL.length)];
+    field.appendChild(el);
+    const n = {
+      name, el, chars: Array.from(name).length,
+      x: W * (0.15 + 0.7 * rand()), y: H * (0.2 + 0.6 * rand()),
+      a: rand() * Math.PI * 2, sp: 14 + rand() * 22, vx: 0, vy: 0,
+      s: 0.01, ts: openScale(), next: performance.now() + 3000 + rand() * 8000, top: false,
+    };
+    if (fresh) {
+      el.classList.add('fresh');
+      setTimeout(() => el.classList.remove('fresh'), 2800);
+    }
+    nodes.set(name, n);
+  }
+
+  function applyOpen() {
+    mode = 'open';
+    document.body.classList.remove('reveal');
+    $('podium').classList.remove('show');
+    nodes.forEach((n) => { n.top = false; n.el.classList.remove('top'); n.ts = openScale(); });
+    relayout();
+  }
+
+  function applyReveal() {
+    mode = 'reveal';
+    const by = {};
+    let max = 1;
+    counts.forEach((c) => { by[c.name] = c; if (c.count > max) max = c.count; });
+    nodes.forEach((n) => {
+      const c = by[n.name] || { count: 0, rank: 99 };
+      n.ts = 0.2 + 0.8 * Math.pow(c.count / max, 0.85);
+      n.top = c.rank <= 3;
+      n.el.classList.toggle('top', n.top);
+      n.el.lastChild.textContent = n.top ? '第 ' + c.rank + ' 名・' + c.count + ' 票' : '';
+    });
+    document.body.classList.add('reveal');
+    const pods = [1, 2, 3].map((r) => {
+      const who = counts.filter((c) => c.rank === r);
+      if (!who.length) return '';
+      return '<div class="pod r' + r + '"><small>第 ' + r + ' 名</small><strong>' + who.map((c) => esc(c.name)).join('、') +
+        '</strong><em>' + who[0].count + ' 票' + (who.length > 1 ? '・並列' : '') + '</em></div>';
+    }).join('');
+    $('podium').innerHTML = pods;
+    relayout();
+    setTimeout(() => { if (mode === 'reveal') { $('podium').classList.add('show'); relayout(); } }, 3500);
+  }
+
+  function countdown(done) {
+    const cd = $('cd');
+    let k = 3;
+    cd.classList.add('on');
+    const step = () => {
+      if (k === 0) { cd.classList.remove('on'); cd.innerHTML = ''; return done(); }
+      cd.innerHTML = '<b>' + k + '</b>';
+      k--;
+      setTimeout(step, 1000);
+    };
+    step();
+  }
+
+  /* ---------- 浮動 ---------- */
+  let prev = performance.now();
+  function frame(now) {
+    const dt = Math.min((now - prev) / 1000, 0.05);
+    prev = now;
+    const list = Array.from(nodes.values());
+    const rv = mode === 'reveal';
+    for (const n of list) {
+      if (!rv && now > n.next) { n.ts = openScale(); n.next = now + 5000 + rand() * 9000; }
+      n.s += (n.ts - n.s) * Math.min(1, (rv ? 0.6 : 1.1) * dt);
+      n.a += (rand() - 0.5) * 1.6 * dt;
+      const sp = rv ? n.sp * 0.45 : n.sp;
+      n.vx += (Math.cos(n.a) * sp - n.vx) * 1.2 * dt;
+      n.vy += (Math.sin(n.a) * sp - n.vy) * 1.2 * dt;
+      n.w = n.chars * F * 1.06 * n.s;
+      n.h = F * 1.2 * n.s * (n.top ? 1.35 : 1);
+      if (rv) { // 票多的往中間靠
+        n.vx += (W / 2 - n.x) * 0.25 * n.s * n.s * dt;
+        n.vy += (H / 2 - n.y) * 0.25 * n.s * n.s * dt;
+      }
+    }
+    for (let i = 0; i < list.length; i++) {
+      const a = list[i];
+      for (let j = i + 1; j < list.length; j++) {
+        const b = list[j];
+        const dx = b.x - a.x, dy = b.y - a.y;
+        const ox = (a.w + b.w) / 2 + F * 0.12 - Math.abs(dx);
+        const oy = (a.h + b.h) / 2 + F * 0.06 - Math.abs(dy);
+        if (ox <= 0 || oy <= 0) continue;
+        // 大的推得動小的，小的推不太動大的
+        const ma = b.s / (a.s + b.s), mb = a.s / (a.s + b.s);
+        if (ox < oy) {
+          const d = (dx >= 0 ? 1 : -1) * ox * 5 * dt;
+          a.vx -= d * ma * 2; b.vx += d * mb * 2; a.x -= d * ma * 0.5; b.x += d * mb * 0.5;
+        } else {
+          const d = (dy >= 0 ? 1 : -1) * oy * 5 * dt;
+          a.vy -= d * ma * 2; b.vy += d * mb * 2; a.y -= d * ma * 0.5; b.y += d * mb * 0.5;
+        }
+      }
+    }
+    for (const n of list) {
+      const hw = n.w / 2, hh = n.h / 2;
+      if (n.x < hw) { n.vx += (hw - n.x) * 6 * dt; n.a = 0; }
+      if (n.x > W - hw) { n.vx -= (n.x - (W - hw)) * 6 * dt; n.a = Math.PI; }
+      if (n.y < hh) { n.vy += (hh - n.y) * 6 * dt; n.a = Math.PI / 2; }
+      if (n.y > H - hh) { n.vy -= (n.y - (H - hh)) * 6 * dt; n.a = -Math.PI / 2; }
+      const v = Math.hypot(n.vx, n.vy);
+      if (v > 140) { n.vx *= 140 / v; n.vy *= 140 / v; }
+      n.x += n.vx * dt; n.y += n.vy * dt;
+      n.el.style.transform = 'translate3d(' + n.x.toFixed(1) + 'px,' + n.y.toFixed(1) + 'px,0) translate(-50%,-50%) scale(' + n.s.toFixed(3) + ')';
+    }
+    requestAnimationFrame(frame);
+  }
+
+  /* ---------- 抓資料 ---------- */
+  const TEXT = {
+    open: ['謝謝有你', '掃 QR code，選 3 位你最想感謝的同仁'],
+    closed: ['謝謝有你', '填寫已截止，前三名在「感恩時刻」公布'],
+    reveal: ['最多人想感謝的是', '謝謝你們，讓昌峰更好'],
+  };
+
+  function apply(d) {
+    const was = phase;
+    phase = d.phase;
+    let added = 0;
+    d.names.forEach((name) => { if (!nodes.has(name)) { add(name, !first); added++; } });
+    nodes.forEach((n, name) => { if (!d.names.includes(name)) { n.el.remove(); nodes.delete(name); added++; } });
+    $('empty').style.display = nodes.size ? 'none' : '';
+    const doneEl = $('done');
+    if (doneEl.textContent !== String(d.done)) {
+      doneEl.textContent = d.done;
+      if (!first) { doneEl.classList.remove('bump'); void doneEl.offsetWidth; doneEl.classList.add('bump'); }
+    }
+    $('total').textContent = '／' + d.total;
+    $('title').textContent = TEXT[phase][0];
+    $('sub').textContent = TEXT[phase][1];
+    showQr();
+
+    if (phase === 'reveal' && d.counts) {
+      const changed = JSON.stringify(d.counts) !== JSON.stringify(counts);
+      counts = d.counts;
+      if (mode !== 'reveal' && mode !== 'counting') {
+        if (first || was === '') applyReveal();           // 重新整理頁面時直接顯示，不再倒數
+        else { mode = 'counting'; countdown(applyReveal); }
+      } else if (mode === 'reveal' && (changed || added)) applyReveal();
+    } else if (phase !== 'reveal') {
+      counts = null;
+      if (mode !== 'open') applyOpen();
+      else if (added) relayout();
+    }
+    first = false;
+  }
+
+  async function poll() {
+    try {
+      const d = await api.get('wall');
+      if (d.ok) { lastOk = Date.now(); apply(d); }
+    } catch (e) { /* 留著上一次的畫面繼續飄 */ }
+    $('net').classList.toggle('on', Date.now() - lastOk > 20000);
+    setTimeout(poll, 3000);
+  }
+
+  /* ---------- 其他 ---------- */
+  new ResizeObserver(relayout).observe(field);
+  let idle = 0;
+  window.addEventListener('mousemove', () => {
+    document.body.classList.remove('idle');
+    clearTimeout(idle);
+    idle = setTimeout(() => document.body.classList.add('idle'), 2500);
+  });
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'f' || e.key === 'F') {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else document.documentElement.requestFullscreen().catch(() => {});
+    }
+  });
+
+  relayout();
+  requestAnimationFrame(frame);
+  poll();
+})();
+</script>
+</body>
+</html>
