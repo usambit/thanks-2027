@@ -92,6 +92,21 @@ h1{margin:0;font-family:var(--serif);font-size:28px;line-height:1.35;font-weight
 .row{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
 .err{margin:0 0 12px!important;padding:10px 12px;border-radius:10px;background:rgba(200,64,47,.25);border:1px solid rgba(255,201,188,.4);color:var(--bad)!important;font-size:15px}
 
+.whys{display:grid;gap:18px;margin-top:18px}
+.why{display:flex;flex-direction:column;gap:8px}
+.why-head{display:flex;align-items:baseline;gap:12px}
+.why-head i{font-style:normal;font-size:14px;color:var(--gold);flex:none}
+.why-head b{font-size:20px;flex:1;min-width:0}
+.why-head em{font-style:normal;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.why textarea{display:block;width:100%;min-height:76px;border:1px solid rgba(244,201,93,.55);border-radius:var(--r);background:rgba(255,255,255,.08);
+  color:var(--ink);padding:12px 16px;font:inherit;font-size:17px;line-height:1.5;resize:none;outline:none;-webkit-appearance:none;appearance:none}
+.why textarea::placeholder{color:var(--mute)}
+.why textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(244,201,93,.22)}
+.picked li div{min-width:0}
+.picked li small{display:block;margin-top:2px;font-size:15px;font-weight:400;line-height:1.5;color:var(--ink2);overflow-wrap:anywhere}
+.picked li{align-items:baseline}
+.sheet{max-height:92dvh;overflow-y:auto}
+
 .center{min-height:calc(100dvh - 60px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}
 .done{display:flex;flex-direction:column;gap:18px}
 .done-head{text-align:center}
@@ -132,7 +147,8 @@ h1{margin:0;font-family:var(--serif);font-size:28px;line-height:1.35;font-weight
   const $bar = document.getElementById('bar');
   const $modal = document.getElementById('modal');
 
-  const S = { step: 'loading', roster: [], done: [], phase: 'open', me: '', picks: [], q: '', hint: '', err: '', sending: false, doneAt: 0 };
+  const WHY_MAX = 50;
+  const S = { step: 'loading', roster: [], done: [], phase: 'open', me: '', picks: [], why: {}, q: '', hint: '', err: '', sending: false, doneAt: 0 };
   let clockTimer = 0;
 
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } };
@@ -147,7 +163,10 @@ h1{margin:0;font-family:var(--serif);font-size:28px;line-height:1.35;font-weight
 
   const HERO = '<div class="hero"><img src="img/head.jpg" width="800" height="472" alt="金色書法「謝謝有你」與抱著愛心的小羊"></div>';
   const ENVELOPE = '<svg width="54" height="68" viewBox="0 0 54 68" role="img" aria-label="紅包"><rect x="1" y="1" width="52" height="66" rx="7" fill="#C8402F"/><path d="M1 16 Q27 34 53 16" fill="none" stroke="#F4C95D" stroke-width="2.5"/><circle cx="27" cy="38" r="9" fill="#F4C95D"/></svg>';
-  const rows = (tag) => S.picks.map((n, i) => '<' + tag + '><i>第 ' + (i + 1) + ' 位</i>' + esc(n) + '</' + tag + '>').join('');
+  const rows = (tag, withWhy) => S.picks.map((n, i) => '<' + tag + '><i>第 ' + (i + 1) + ' 位</i>' +
+    (withWhy ? '<div>' + esc(n) + '<small>' + esc(reason(n)) + '</small></div>' : esc(n)) + '</' + tag + '>').join('');
+  const reason = (n) => (S.why[n] || '').replace(/\s+/g, ' ').trim();
+  const missing = () => S.picks.filter((n) => !reason(n)).length;
 
   function grid(kind) {
     const q = S.q.trim();
@@ -174,20 +193,26 @@ h1{margin:0;font-family:var(--serif);font-size:28px;line-height:1.35;font-weight
     : '<div class="slot">第 ' + (i + 1) + ' 位</div>').join('');
 
   function renderBar() {
+    if (S.step === 'why') {
+      const m = missing();
+      $bar.innerHTML = '<div class="bar"><div class="bar-in"><p class="hint" role="status">' + esc(S.hint) + '</p>' +
+        '<button class="btn" id="go"' + (m ? ' disabled' : '') + '>' + (m ? '還有 ' + m + ' 位沒寫原因' : '下一步：確認送出') + '</button></div></div>';
+      return;
+    }
     if (S.step !== 'pick') { $bar.innerHTML = ''; return; }
     const left = 3 - S.picks.length;
     const slots = document.getElementById('slots');
     if (slots) slots.innerHTML = slotsHtml();
     $bar.innerHTML = '<div class="bar"><div class="bar-in">' +
       '<p class="hint" role="status">' + esc(S.hint) + '</p>' +
-      '<button class="btn" id="go"' + (left ? ' disabled' : '') + '>' + (left ? '還要再選 ' + left + ' 位' : '下一步：確認送出') + '</button></div></div>';
+      '<button class="btn" id="go"' + (left ? ' disabled' : '') + '>' + (left ? '還要再選 ' + left + ' 位' : '下一步：寫下感謝的原因') + '</button></div></div>';
   }
 
   function renderModal() {
     if (S.step !== 'confirm') { $modal.innerHTML = ''; return; }
     $modal.innerHTML = '<div class="veil"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="ct">' +
       '<h2 id="ct">確認送出？</h2><p>' + esc(S.me) + ' 最想感謝的三位：</p>' +
-      '<ul class="picked">' + rows('li') + '</ul>' +
+      '<ul class="picked">' + rows('li', true) + '</ul>' +
       (S.err ? '<p class="err" role="alert">' + esc(S.err) + '</p>' : '<p class="warn">送出後就不能修改了。</p>') +
       '<div class="row"><button class="btn ghost" id="back"' + (S.sending ? ' disabled' : '') + '>回去修改</button>' +
       '<button class="btn gold" id="send"' + (S.sending ? ' disabled' : '') + '>' + (S.sending ? '送出中…' : '確認送出') + '</button></div></div></div>';
@@ -195,8 +220,8 @@ h1{margin:0;font-family:var(--serif);font-size:28px;line-height:1.35;font-weight
 
   function render() {
     clearInterval(clockTimer);
-    $wrap.classList.toggle('has-bar', S.step === 'pick' || S.step === 'confirm');
-    const keepList = S.step === 'confirm';
+    $wrap.classList.toggle('has-bar', S.step === 'pick' || S.step === 'why' || S.step === 'confirm');
+    const keepList = S.step === 'confirm';   // 確認框底下維持原因頁，不重畫（免得輸入框跳動）
     if (S.step === 'loading') {
       $wrap.innerHTML = '<div class="center"><div class="spinner"></div><p class="sub">載入名單中…</p></div>';
     } else if (S.step === 'fail') {
@@ -206,12 +231,19 @@ h1{margin:0;font-family:var(--serif);font-size:28px;line-height:1.35;font-weight
     } else if (S.step === 'who') {
       $wrap.innerHTML = HERO + '<p class="eyebrow">2027 昌峰忘年會｜感恩活動</p><h1>先找到你的名字</h1>' +
         '<div class="stick">' + searchBox() + '</div><div id="list">' + grid('who') + '</div>';
-    } else if (S.step === 'pick' || keepList) {
-      if (!keepList || !document.getElementById('list')) {
-        $wrap.innerHTML = '<div class="toprow"><p class="eyebrow">感恩活動</p><button class="linkbtn" id="notme">不是你？重選</button></div>' +
-          '<h1>' + esc(S.me) + '<br>最想感謝的三位</h1>' +
-          '<div class="stick"><div class="slots" id="slots">' + slotsHtml() + '</div>' + searchBox() + '</div><div id="list">' + grid('pick') + '</div>';
+    } else if (S.step === 'why' || keepList) {
+      if (!keepList || !document.querySelector('.whys')) {
+        $wrap.innerHTML = '<div class="toprow"><p class="eyebrow">感恩活動</p><button class="linkbtn" id="repick">回去改人選</button></div>' +
+          '<h1>為什麼想感謝他們？</h1><p class="sub">每位寫一句就好，例如「謝謝你在我最忙的時候幫我」。</p><div class="whys">' +
+          S.picks.map((n, i) => '<label class="why"><span class="why-head"><i>第 ' + (i + 1) + ' 位</i><b>' + esc(n) + '</b><em>' +
+            Array.from(S.why[n] || '').length + '／' + WHY_MAX + '</em></span>' +
+            '<textarea data-why="' + esc(n) + '" rows="2" maxlength="' + WHY_MAX + '" enterkeyhint="done" placeholder="謝謝你…">' + esc(S.why[n] || '') + '</textarea></label>').join('') +
+          '</div>';
       }
+    } else if (S.step === 'pick') {
+      $wrap.innerHTML = '<div class="toprow"><p class="eyebrow">感恩活動</p><button class="linkbtn" id="notme">不是你？重選</button></div>' +
+        '<h1>' + esc(S.me) + '<br>最想感謝的三位</h1>' +
+        '<div class="stick"><div class="slots" id="slots">' + slotsHtml() + '</div>' + searchBox() + '</div><div id="list">' + grid('pick') + '</div>';
     } else if (S.step === 'done') {
       $wrap.innerHTML = HERO + '<div class="done">' +
         '<div class="done-head"><h1>謝謝你的感謝</h1><p>' + esc(S.me) + (S.doneAt > 1 ? '・' + hm(S.doneAt) + ' 送出' : '') + '</p></div>' +
@@ -240,6 +272,7 @@ h1{margin:0;font-family:var(--serif);font-size:28px;line-height:1.35;font-weight
     closed: '填寫已經截止了。',
     busy: '現在同時送出的人比較多，請再按一次。',
     need_three: '要剛好選 3 位。',
+    need_reason: '每一位都要寫下感謝的原因。',
     self: '不能選自己。',
     duplicate: '3 位不能重複。',
     unknown_voter: '名單剛更新過，請重新整理頁面再填。',
@@ -251,7 +284,7 @@ h1{margin:0;font-family:var(--serif);font-size:28px;line-height:1.35;font-weight
     S.sending = true; S.err = ''; renderModal();
     S.token = S.token || token();
     try {
-      const r = await api.post({ a: 'submit', voter: S.me, picks: S.picks, token: S.token });
+      const r = await api.post({ a: 'submit', voter: S.me, picks: S.picks, reasons: S.picks.map(reason), token: S.token });
       S.sending = false;
       if (r.ok) {
         S.doneAt = r.time || Date.now();
@@ -283,7 +316,7 @@ h1{margin:0;font-family:var(--serif);font-size:28px;line-height:1.35;font-weight
       S.me = mine.voter; S.doneAt = mine.time; S.picks = Array.isArray(mine.picks) ? mine.picks : []; S.step = 'done';
     } else {
       if (mine) save(null); // 後台撤銷或清過測試資料 → 這支手機可以重填
-      S.me = ''; S.picks = []; S.q = ''; S.token = '';
+      S.me = ''; S.picks = []; S.why = {}; S.q = ''; S.token = '';
       S.step = S.phase === 'open' ? 'who' : 'closed';
     }
     render();
@@ -293,7 +326,7 @@ h1{margin:0;font-family:var(--serif);font-size:28px;line-height:1.35;font-weight
     const t = e.target.closest('button');
     if (!t || t.disabled) return;
     if (t.dataset.who) {
-      S.me = t.dataset.who; S.picks = []; S.q = ''; S.hint = ''; S.step = 'pick';
+      S.me = t.dataset.who; S.picks = []; S.why = {}; S.q = ''; S.hint = ''; S.step = 'pick';
       window.scrollTo(0, 0);
       return render();
     }
@@ -307,15 +340,22 @@ h1{margin:0;font-family:var(--serif);font-size:28px;line-height:1.35;font-weight
       document.querySelectorAll('[data-pick]').forEach((b) => b.setAttribute('aria-pressed', S.picks.includes(b.dataset.pick)));
       return renderBar();
     }
-    if (t.id === 'notme') { S.step = 'who'; S.me = ''; S.picks = []; S.q = ''; return render(); }
-    if (t.id === 'go') { S.step = 'confirm'; S.err = ''; return renderModal(); }
-    if (t.id === 'back') { S.step = 'pick'; return renderModal(); }
+    if (t.id === 'notme') { S.step = 'who'; S.me = ''; S.picks = []; S.why = {}; S.q = ''; return render(); }
+    if (t.id === 'go' && S.step === 'pick') { S.step = 'why'; S.hint = ''; S.q = ''; window.scrollTo(0, 0); return render(); }
+    if (t.id === 'go') { S.step = 'confirm'; S.err = ''; if (document.activeElement) document.activeElement.blur(); return render(); }
+    if (t.id === 'repick') { S.step = 'pick'; S.hint = ''; window.scrollTo(0, 0); return render(); }
+    if (t.id === 'back') { S.step = 'why'; return render(); }
     if (t.id === 'send') return send();
     if (t.id === 'retry' || t.id === 'nextone') return boot();
   });
 
   document.addEventListener('input', (e) => {
     if (e.target.id === 'q') { S.q = e.target.value; refreshList(); }
+    if (e.target.dataset.why) {
+      S.why[e.target.dataset.why] = e.target.value;
+      e.target.closest('.why').querySelector('em').textContent = Array.from(e.target.value).length + '／' + WHY_MAX;
+      renderBar();
+    }
   });
 
   boot();

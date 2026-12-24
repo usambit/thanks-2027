@@ -56,6 +56,14 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .empty{padding:22px 0;text-align:center;color:var(--mute)}
 details summary{cursor:pointer;font-weight:700;padding:4px 0}
 details p{font-size:14px;color:var(--ink2);margin:8px 0}
+.note-of{padding:12px 0 4px;border-top:1px solid var(--line)}
+.note-of:first-of-type{margin-top:10px}
+.note-of h3{margin:0 0 6px;font-size:18px}
+.note-of h3 small{font-size:13px;font-weight:400;color:var(--gold);margin-left:6px}
+.note-of ul{list-style:none;margin:0;padding:0}
+.note-of li{display:flex;gap:12px;justify-content:space-between;align-items:baseline;padding:6px 0;font-size:16px;line-height:1.5;overflow-wrap:anywhere}
+.note-of li small{flex:none;font-size:13px;color:var(--mute)}
+.note-of .none{color:var(--mute)}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 th,td{text-align:left;padding:8px 6px;border-top:1px solid var(--line)}
 th{font-size:13px;color:var(--ink2);border-top:0}
@@ -201,7 +209,12 @@ tr.top td{background:var(--gold-soft);font-weight:700}
       '<div class="card"><details id="tally"' + (S.open ? ' open' : '') + '><summary>票數統計（公布前請勿外流）</summary>' +
         (d.tally.length ? '<table><tr><th>名次</th><th>姓名</th><th class="num">票數</th></tr>' +
           d.tally.map((t) => '<tr' + (t.rank <= 3 ? ' class="top"' : '') + '><td>' + t.rank + '</td><td>' + esc(t.name) + '</td><td class="num">' + t.count + '</td></tr>').join('') +
-          '</table><p>同票並列；色底是前三名（含並列）。誰選了誰請看試算表「回覆」分頁。</p>' : '<p>還沒有人填寫。</p>') +
+          '</table><p>同票並列；色底是前三名（含並列）。</p>' : '<p>還沒有人填寫。</p>') +
+        '</details></div>' +
+      '<div class="card"><details id="notes"' + (S.openNotes ? ' open' : '') + '><summary>大家寫的感謝原因（公布前請勿外流）</summary>' +
+        (d.tally.length ? d.tally.map((t) => '<section class="note-of"><h3>' + esc(t.name) + ' <small>第 ' + t.rank + ' 名・' + t.count + ' 票</small></h3><ul>' +
+          ((d.notes || {})[t.name] || []).map((x) => '<li>' + (x.why ? esc(x.why) : '<span class="none">（沒寫原因）</span>') + '<small>' + esc(x.from) + '</small></li>').join('') +
+          '</ul></section>').join('') : '<p>還沒有人填寫。</p>') +
         '</details></div>';
     if (active) { const q = document.getElementById('q'); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
     renderModal();
@@ -248,7 +261,7 @@ tr.top td{background:var(--gold-soft);font-weight:700}
   document.addEventListener('input', (e) => {
     if (e.target.id === 'q') { S.q = e.target.value; document.getElementById('list').innerHTML = listHtml(); }
   });
-  document.addEventListener('toggle', (e) => { if (e.target.id === 'tally') S.open = e.target.open; }, true);
+  document.addEventListener('toggle', (e) => { if (e.target.id === 'tally') S.open = e.target.open; if (e.target.id === 'notes') S.openNotes = e.target.open; }, true);
 
   // 每 5 秒更新一次；有確認框開著或正在送出時先跳過
   setInterval(() => { if (S.data && !S.ask && !S.busy && !document.hidden) call({ a: 'admin' }); }, 5000);
